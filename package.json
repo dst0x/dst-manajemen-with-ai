@@ -1,0 +1,12 @@
+{
+  "name": "dst-manajemen-with-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Manajemen internal Mertani: order, penawaran, work order Firmware dan Produksi, QC, pengiriman, percepatan.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node src/server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=22.5" }
+}

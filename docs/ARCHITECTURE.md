@@ -1,28 +1,19 @@
 # Arsitektur
 
-```text
-src/
-  server/
-    index.js     HTTP, routing API, file statis klien
-    services.js  aturan order, penawaran, work order, QC, pengiriman, percepatan
-    auth.js      PIN (PBKDF2) dan token sesi
-    db.js        skema SQLite
-  client/
-    index.html
-    styles.css   palet hijau-hitam
-    js/api.js    panggilan API
-    js/app.js    tampilan per menu
-  data/
-    catalog.js   template produk, master sensor, status integrasi
-test/
-  flow.test.js   alur utama dari setup sampai pengiriman
-```
+Laravel memegang aplikasi utama: auth divisi dengan PIN, order,
+penawaran, work order, QC, pengiriman, audit, notifikasi, master sensor.
+Aturan bisnis ada di `app/Domain/Operations.php`, controller hanya
+menerima input dan meneruskannya. Tampilan Blade + Tailwind CSS, palet
+hitam `#0B0B0B`, kartu `#161616`, aksen lime `#A6E22E`.
 
-Server memakai pustaka standar Node.js dan `node:sqlite`, jadi tidak ada
-dependensi yang perlu dipasang. Aturan bisnis ada di `services.js` agar
-bisa diuji tanpa HTTP. Harga dan margin dipotong di server sebelum
-respons dikirim ke peran selain Sales dan Manajemen.
+Service Rust di `services/rush-estimator` hanya menghitung estimasi
+percepatan: divisi paling lambat sebagai bottleneck, sisa hari, dan
+label data lama bila progres lebih tua dari sehari. Laravel memanggil
+`POST /estimate` dengan timeout 2 detik. Bila service mati, Laravel
+memakai hitungan lokal dan menandainya `fallback-lokal` di data dan UI.
 
-Status order: Menunggu Konfirmasi, Terbagi ke Teknis, Dalam Produksi, QC,
-Siap Kirim, Dalam Pengiriman, Selesai. QC hanya menerima hasil bila work
-order Firmware dan Produksi sama-sama Selesai.
+Database SQLite untuk pengembangan, migrasi di `database/migrations`.
+Harga dan margin dipotong di server, hanya Sales dan Manajemen.
+
+Keputusan percepatan tetap manusia: atasan Sales dan kepala divisi
+teknis harus sama-sama menyetujui.

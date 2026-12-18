@@ -1,11 +1,31 @@
 # Menjalankan
 
+Butuh PHP 8.2+, Composer, Node 20+, dan Rust stable untuk service.
+
 ```bash
-npm start            # http://localhost:3000
-PORT=8080 npm start
-DB_PATH=/var/lib/mertani/data.db npm start
-npm test
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Cadangkan file `data.db` secara berkala. Menghapus file itu mengembalikan
-aplikasi ke setup akun Manajemen pertama.
+Service Rust:
+
+```bash
+cd services/rush-estimator
+cargo run --release
+```
+
+Port bawaan 8787, ubah lewat `RUSH_ESTIMATOR_PORT` di service dan
+`RUSH_ESTIMATOR_URL` di `.env` Laravel.
+
+Test:
+
+```bash
+php artisan test
+cd services/rush-estimator && cargo test
+```

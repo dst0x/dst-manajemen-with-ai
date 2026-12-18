@@ -1,37 +1,50 @@
 # dst-manajemen-with-ai
 
-Aplikasi manajemen internal Mertani. Sales mencatat order dan spesifikasi,
-sistem menyusun penawaran, konfirmasi klien membagi work order ke Firmware
-dan Produksi secara paralel, QC gabungan hanya terbuka setelah keduanya
-selesai, lalu Pengiriman mencatat jadwal dan serah terima. Permintaan
-percepatan diestimasi dari progres terakhir dan diputuskan bersama oleh
-atasan Sales dan kepala divisi teknis.
+Aplikasi manajemen internal Mertani: order Sales, penawaran, work order
+Firmware dan Produksi, QC gabungan, pengiriman, dan percepatan dengan
+estimasi dari service Rust.
 
-## Jalan
+Stack: Laravel, Blade + Tailwind CSS, SQLite untuk pengembangan, dan
+service Rust `services/rush-estimator` untuk estimasi percepatan.
 
-Butuh Node.js 22.5 atau lebih baru. Tidak ada package eksternal.
+## Jalan lokal
 
 ```bash
-npm start
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install && npm run build
+php artisan serve
 ```
 
-Buka http://localhost:3000, buat akun Manajemen pertama dengan PIN sendiri,
-lalu buat akun divisi dari menu Pengguna. Data tersimpan di `data.db`
-(SQLite). Ganti lokasi dengan `DB_PATH`, port dengan `PORT`.
-
-## Uji
+Service estimasi, di terminal lain:
 
 ```bash
-npm test
+cd services/rush-estimator
+cargo run --release
 ```
 
-## Catatan
+Tanpa service Rust aplikasi tetap jalan, estimasi memakai hitungan lokal
+dan dilabeli `fallback-lokal`.
 
-- Harga dan margin hanya terlihat Sales dan Manajemen, dipotong di server.
-- Penawaran tidak bisa dikirim sebelum lampiran komersial diisi.
-- Integrasi Drive, WhatsApp/email, platform Mertani, dan keuangan belum
-  terhubung karena kredensial API belum tersedia. Statusnya ditampilkan
-  apa adanya di menu Integrasi.
-- Sensor MEC10, SEN66, dan ASX4130 ditandai belum ada datasheet.
+Buka aplikasi, buat akun Manajemen pertama dengan PIN sendiri, lalu buat
+akun divisi dari dashboard.
 
-Lisensi Apache 2.0, lihat [LICENSE](LICENSE).
+## Alur
+
+Sales membuat order dan penawaran berversi. Harga dan margin hanya
+terlihat Sales dan Manajemen. Penawaran disetujui klien, order terbagi
+paralel ke Firmware dan Produksi. QC gabungan hanya terbuka setelah
+keduanya selesai. Lulus QC masuk pengiriman. Percepatan diestimasi
+service Rust dari progres terakhir dan hanya disetujui bersama atasan
+Sales dan kepala divisi teknis.
+
+Master sensor berisi 17 sensor prioritas. Integrasi Drive,
+WhatsApp/email, platform Mertani, dan keuangan belum terhubung.
+
+## Lisensi
+
+Copyright 2026 Dani Setiyono. Dilisensikan di bawah
+[Apache License 2.0](LICENSE).

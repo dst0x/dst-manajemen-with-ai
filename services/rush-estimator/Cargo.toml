@@ -1,0 +1,8 @@
+[package]
+name = "rush-estimator"
+version = "0.1.0"
+edition = "2021"
+
+# Tanpa dependensi eksternal: service ini hanya menghitung estimasi dan
+# menjawab HTTP sederhana, jadi stdlib cukup dan build tidak butuh jaringan.
+[dependencies]

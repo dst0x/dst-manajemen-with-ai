@@ -21,13 +21,21 @@ class AuthController extends Controller
         Operations::audit($user,'setup','akun Manajemen pertama');
         return redirect()->route('dashboard');
     }
-    public function loginForm() { return view('auth.login'); }
+    public function loginForm() { return view('auth.login', ['needsSetup' => ! User::exists()]); }
     public function login(Request $request)
     {
-        $input = $request->validate(['name'=>'required|string','pin'=>'required|string']);
-        $user = User::where('name',$input['name'])->first();
+        // Form login memakai email; nama tetap diterima agar akun lama tidak terkunci.
+        $input = $request->validate(['email'=>'nullable|string','name'=>'nullable|string',
+            'pin'=>'required|string','role'=>'nullable|in:'.implode(',',Operations::ROLES)]);
+        $identity = $input['email'] ?? $input['name'] ?? '';
+        $user = User::where('email',$identity)->orWhere('name',$identity)->first();
         if (! $user || ! Hash::check($input['pin'],$user->password)) {
-            return back()->withErrors(['name'=>'Nama atau PIN salah.']);
+            return back()->withInput($request->except('pin'))
+                ->withErrors(['email'=>'Email atau PIN tidak cocok.']);
+        }
+        if (! empty($input['role']) && $input['role'] !== $user->role) {
+            return back()->withInput($request->except('pin'))
+                ->withErrors(['email'=>'Divisi yang dipilih tidak sesuai akun ini.']);
         }
         session(['user_id'=>$user->id]);
         return redirect()->route('dashboard');

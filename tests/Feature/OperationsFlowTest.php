@@ -25,6 +25,16 @@ class OperationsFlowTest extends TestCase
         $this->post('/login',['name'=>'Dani','pin'=>'1234'])->assertRedirect('/');
     }
 
+    public function test_login_page_and_email_login_with_division(): void
+    {
+        $this->user('sales');
+        $this->get('/login')->assertOk()->assertSee('Masuk ke Akun');
+        $this->post('/login',['email'=>'sales@mertani.local','pin'=>'1234','role'=>'firmware'])
+            ->assertSessionHasErrors('email');
+        $this->post('/login',['email'=>'sales@mertani.local','pin'=>'1234','role'=>'sales'])
+            ->assertRedirect('/');
+    }
+
     public function test_quote_needs_price_before_sent_and_commercial_is_hidden(): void
     {
         $sales = $this->user('sales'); $firmware = $this->user('firmware');

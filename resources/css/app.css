@@ -1,18 +1,112 @@
 @import 'tailwindcss';
 
+/* Ringkas Elegan: hijau-hitam flat, lime sebagai satu-satunya aksen,
+   border tipis 1px, tanpa gradasi/glass. */
 @theme {
     --color-ink: #0b0b0b;
     --color-card: #161616;
+    --color-panel: #111111;
+    --color-inset: #0d0d0d;
     --color-line: #262626;
     --color-lime: #a6e22e;
+    --color-lime-dim: #7ea80a;
     --color-fog: #a3a3a3;
-    --font-sans: 'Plus Jakarta Sans', ui-sans-system, system-ui, sans-serif;
+    --color-faint: #6f6f6f;
+    --color-amber: #d9a93c;
+    --color-red: #d96a5a;
+    --font-sans: 'Instrument Sans', 'Plus Jakarta Sans', ui-sans-system, system-ui, sans-serif;
 }
 
-body { background: var(--color-ink); color: #f5f5f5; font-family: var(--font-sans); }
-.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.25rem; }
-.field { width: 100%; background: #1f1f1f; border: 1px solid var(--color-line); border-radius: .75rem; padding: .55rem .8rem; color: #f5f5f5; }
-.field:focus { outline: 2px solid var(--color-lime); outline-offset: 1px; }
-.btn { background: var(--color-lime); color: #0b0b0b; font-weight: 600; border-radius: 999px; padding: .55rem 1.2rem; }
-.btn-ghost { border: 1px solid var(--color-line); border-radius: 999px; padding: .5rem 1.1rem; color: #f5f5f5; }
-.chip { border: 1px solid var(--color-line); border-radius: 999px; padding: .15rem .7rem; font-size: .8rem; color: var(--color-fog); }
+body { background: var(--color-ink); color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-lime); color: #0b0b0b; }
+
+/* Panel & kartu: flat, satu border rambut, sudut lembut konsisten. */
+.card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: .75rem; padding: 1.25rem; }
+.panel { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: .75rem; }
+.rowline > * + * { border-top: 1px solid var(--color-line); }
+
+/* Form */
+.field { width: 100%; background: #1a1a1a; border: 1px solid var(--color-line); border-radius: .625rem; padding: .55rem .8rem; color: #f5f5f5; font-size: .925rem; }
+.field::placeholder { color: var(--color-faint); }
+.field:focus { outline: 1px solid var(--color-lime); outline-offset: 0; border-color: var(--color-lime-dim); }
+select.field { appearance: none; }
+.label { display: block; font-size: .8rem; font-weight: 600; color: #e5e5e5; margin-bottom: .35rem; }
+.hint { font-size: .8rem; color: var(--color-fog); line-height: 1.45; }
+
+/* Tombol: aksi utama lime menonjol, sisanya garis tipis. */
+.btn { display: inline-flex; align-items: center; gap: .45rem; background: var(--color-lime); color: #0b0b0b; font-weight: 600; font-size: .925rem; border: 1px solid var(--color-lime); border-radius: .625rem; padding: .55rem 1.15rem; cursor: pointer; }
+.btn:hover { background: #b8ef2e; }
+.btn-ghost { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--color-line); border-radius: .625rem; padding: .5rem 1rem; color: #f5f5f5; font-size: .925rem; cursor: pointer; background: transparent; }
+.btn-ghost:hover { border-color: #3d3d3d; }
+.chip { border: 1px solid var(--color-line); border-radius: 999px; padding: .15rem .7rem; font-size: .8rem; color: var(--color-fog); white-space: nowrap; }
+
+/* Status: teks polos bertitik, bukan badge berwarna-warni. */
+.status { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; color: var(--color-fog); white-space: nowrap; }
+.status::before { content: ''; width: .45rem; height: .45rem; border-radius: 999px; background: var(--color-faint); flex: none; }
+.status.is-lime::before { background: var(--color-lime); }
+.status.is-amber::before { background: var(--color-amber); }
+.status.is-red::before { background: var(--color-red); }
+
+/* Menu sidebar: ikon garis tipis kecil + label + keterangan singkat. */
+.menu-item { display: flex; align-items: flex-start; gap: .65rem; padding: .55rem .7rem; border-radius: .625rem; border: 1px solid transparent; color: #e5e5e5; width: 100%; text-align: left; cursor: pointer; background: transparent; }
+.menu-item svg { width: 1rem; height: 1rem; flex: none; margin-top: .15rem; color: var(--color-fog); }
+.menu-item:hover { background: var(--color-card); }
+.menu-item.is-active { background: var(--color-card); border-color: var(--color-line); }
+.menu-item.is-active svg { color: var(--color-lime); }
+.menu-item .menu-label { display: block; font-size: .9rem; font-weight: 550; line-height: 1.25; }
+.menu-item .menu-note { display: block; font-size: .76rem; color: var(--color-faint); line-height: 1.35; margin-top: .1rem; }
+.menu-item.is-division { border-color: var(--color-lime-dim); background: #141a08; }
+.menu-item.is-division svg { color: var(--color-lime); }
+.menu-head { font-size: .7rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--color-faint); padding: 0 .7rem; }
+
+/* Statistik satu panel bergaris rambut. */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); }
+.stats > div { padding: 1rem 1.15rem; }
+.stats > div + div { border-left: 1px solid var(--color-line); }
+@media (max-width: 767px) {
+    .stats > div:nth-child(odd) { border-left: 0; }
+    .stats > div:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+}
+.stat-num { font-size: 1.55rem; font-weight: 650; line-height: 1.1; }
+.stat-label { font-size: .8rem; color: var(--color-fog); margin-top: .2rem; }
+
+/* Pipeline alur kerja tanpa kotak kolom: titik + garis + label. */
+.pipeline { display: flex; flex-wrap: wrap; gap: .6rem 0; align-items: flex-start; }
+.pipeline .step { display: flex; align-items: flex-start; gap: .5rem; }
+.pipeline .step + .step::before { content: ''; width: 1.4rem; border-top: 1px solid var(--color-line); margin-top: .55rem; flex: none; }
+.pipeline .dot { width: 1.15rem; height: 1.15rem; border-radius: 999px; border: 1px solid var(--color-line); color: var(--color-faint); font-size: .68rem; display: flex; align-items: center; justify-content: center; flex: none; background: var(--color-inset); }
+.pipeline .step.is-now .dot { border-color: var(--color-lime); color: var(--color-lime); }
+.pipeline .step.is-done .dot { background: var(--color-lime); border-color: var(--color-lime); color: #0b0b0b; font-weight: 700; }
+.pipeline .step-label { font-size: .85rem; font-weight: 550; line-height: 1.3; }
+.pipeline .step-note { font-size: .75rem; color: var(--color-faint); line-height: 1.35; }
+
+/* Dropdown kombinasi: cari langsung di atas + daftar berkelompok. */
+.combo { position: relative; }
+.combo-box { display: flex; align-items: center; gap: .5rem; background: #1a1a1a; border: 1px solid var(--color-line); border-radius: .625rem; padding: 0 .8rem; }
+.combo-box:focus-within { border-color: var(--color-lime-dim); outline: 1px solid var(--color-lime); }
+.combo-box svg { width: 1rem; height: 1rem; flex: none; color: var(--color-faint); }
+.combo-box input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: .55rem 0; color: #f5f5f5; font-size: .925rem; }
+.combo-box input::placeholder { color: var(--color-faint); }
+.combo-panel { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + .35rem); max-height: 19rem; overflow-y: auto; background: var(--color-card); border: 1px solid var(--color-line); border-radius: .75rem; padding: .4rem; box-shadow: 0 .9rem 2rem rgba(0,0,0,.55); }
+.combo-group-title { display: flex; justify-content: space-between; font-size: .7rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--color-faint); padding: .55rem .6rem .3rem; }
+.combo-item { display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left; padding: .5rem .6rem; border-radius: .5rem; cursor: pointer; color: #f5f5f5; background: transparent; border: 0; }
+.combo-item:hover, .combo-item.is-cursor { background: #1f1f1f; }
+.combo-item .combo-type { font-weight: 600; font-size: .92rem; }
+.combo-item .combo-meta { font-size: .78rem; color: var(--color-fog); }
+.combo-item .combo-check { margin-left: auto; flex: none; width: 1rem; height: 1rem; color: var(--color-lime); visibility: hidden; }
+.combo-item.is-selected { background: #141a08; }
+.combo-item.is-selected .combo-check { visibility: visible; }
+.combo-empty { padding: .8rem .6rem; font-size: .85rem; color: var(--color-fog); }
+
+/* Navigasi bawah mobile: 5 menu berlabel. */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--color-panel); border-top: 1px solid var(--color-line); padding-bottom: env(safe-area-inset-bottom); }
+.bottom-nav a, .bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .55rem .1rem .5rem; font-size: .68rem; color: var(--color-fog); cursor: pointer; background: transparent; border: 0; width: 100%; }
+.bottom-nav svg { width: 1.1rem; height: 1.1rem; }
+.bottom-nav .is-active { color: var(--color-lime); }
+@media (min-width: 1024px) { .bottom-nav { display: none; } }
+
+/* CSS kustom tanpa layer mengalahkan utility Tailwind berlayer,
+   jadi penyesuaian lebar/kolom dinyatakan eksplisit di sini. */
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(5, 1fr); } }
+.field.w-auto { width: auto; }
+.btn.block { display: flex; justify-content: center; }

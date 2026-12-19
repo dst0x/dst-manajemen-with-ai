@@ -29,10 +29,17 @@ class OrderController extends Controller
     {
         $input = $request->validate(['client'=>'required|string','site'=>'nullable|string',
             'family'=>'nullable|string','target_date'=>'nullable|date','template'=>'nullable|string',
-            'custom'=>'nullable|string']);
+            'custom'=>'nullable|string',
+            // Sensor tambahan dari dropdown master sensor; hanya nama katalog yang sah.
+            'sensor'=>['nullable','string',\Illuminate\Validation\Rule::in(array_column(Catalog::sensors(),0))]]);
         $template = collect(Catalog::templates())->firstWhere('id',$input['template'] ?? '');
+        $components = $template['components'] ?? [];
+        if (!empty($input['sensor'])) {
+            $sensor = collect(Catalog::sensors())->firstWhere(0,$input['sensor']);
+            if ($sensor) $components[] = [$sensor[0],$sensor[2]];
+        }
         $input['spec'] = ['template'=>$template['name'] ?? null,
-            'components'=>$template['components'] ?? [],'custom'=>$input['custom'] ?? ''];
+            'components'=>$components,'custom'=>$input['custom'] ?? ''];
         if ($template) $input['family'] = $template['family'];
         $order = Operations::createOrder($this->user($request),$input);
         return redirect()->route('orders.show',$order);

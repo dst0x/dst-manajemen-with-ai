@@ -8,19 +8,16 @@
 <body class="min-h-screen bg-ink">
 <div class="mx-auto flex min-h-screen w-full max-w-md flex-col px-0 sm:justify-center sm:py-10">
   {{-- Header --}}
-  <header class="relative overflow-hidden px-6 pb-14 pt-12">
-    <div aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-line"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute -right-2 top-14 h-24 w-32 rounded-2xl border border-line"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute right-16 top-24 h-16 w-16 rounded-xl border border-line"></div>
+  <header class="relative overflow-hidden px-6 pb-12 pt-10">
     <div class="relative">
-      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-lime text-2xl font-bold text-ink">M</div>
-      <h1 class="mt-5 text-3xl font-semibold">Masuk ke Akun</h1>
-      <p class="mt-2 text-sm text-fog">Masukkan email dan password anda</p>
+      <div class="flex h-11 w-11 items-center justify-center rounded-[.625rem] bg-lime text-xl font-bold text-ink">M</div>
+      <h1 class="mt-4 text-2xl font-semibold">Masuk ke Akun</h1>
+      <p class="mt-2 text-sm text-fog">Pilih divisimu dulu — menu dan tugas yang tampil mengikuti peranmu — lalu masuk dengan email dan password anda.</p>
     </div>
   </header>
 
   {{-- Sheet --}}
-  <main class="relative -mt-8 flex-1 rounded-t-[2rem] border border-line bg-card px-6 pb-8 pt-7 sm:flex-none sm:rounded-[2rem]">
+  <main class="relative -mt-8 flex-1 rounded-t-2xl border border-line bg-card px-6 pb-8 pt-7 sm:flex-none sm:rounded-2xl">
     <div class="grid grid-cols-2 rounded-full border border-line bg-ink p-1" role="tablist">
       <button type="button" id="tab-masuk" class="rounded-full bg-lime py-2.5 text-sm font-semibold text-ink">Masuk</button>
       <button type="button" id="tab-daftar" class="rounded-full py-2.5 text-sm font-medium text-fog">Daftar</button>
@@ -65,7 +62,7 @@
         <input id="remember" type="checkbox" class="h-5 w-5 rounded accent-[#a6e22e]">
         Ingat Saya
       </label>
-      <button id="btn-masuk" class="w-full rounded-2xl bg-[#2a2a2a] py-3.5 font-semibold text-fog transition">Masuk</button>
+      <button id="btn-masuk" class="w-full rounded-[.625rem] bg-[#2a2a2a] py-3.5 font-semibold text-fog transition">Masuk</button>
       <p class="text-sm text-fog">Lupa kata sandi?
         <button type="button" id="link-ganti" class="font-semibold text-lime">Ganti kata sandi</button>
       </p>
@@ -122,7 +119,7 @@ const email = document.getElementById('email');
 const btn = document.getElementById('btn-masuk');
 function refreshButton() {
   const ready = email.value.trim() !== '' && pin.value !== '';
-  btn.className = 'w-full rounded-2xl py-3.5 font-semibold transition ' +
+  btn.className = 'w-full rounded-[.625rem] py-3.5 font-semibold transition ' +
     (ready ? 'bg-lime text-ink' : 'bg-[#2a2a2a] text-fog');
 }
 email.addEventListener('input', refreshButton);

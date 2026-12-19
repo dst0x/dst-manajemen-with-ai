@@ -42,6 +42,31 @@ class Catalog
         ];
     }
 
+    // Nama tampilan cukup tipenya saja: "Soil MEC10" menjadi "MEC10".
+    // Nama tanpa kode bertipe (mis. "DigiGas CO") ditampilkan apa adanya.
+    public static function typeName(string $name): string
+    {
+        $tokens = preg_split('/\s+/', trim($name)) ?: [];
+        for ($i = count($tokens) - 1; $i >= 0; $i--) {
+            if (preg_match('/\d/', $tokens[$i])) return $tokens[$i];
+        }
+        return $name;
+    }
+
+    // Sensor berkelompok per kategori untuk dropdown cari + berkelompok.
+    public static function sensorGroups(): array
+    {
+        $groups = [];
+        foreach (self::sensors() as [$name, $category, $sku, $note]) {
+            $groups[$category][] = [
+                'name' => $name, 'type' => self::typeName($name),
+                'category' => $category, 'sku' => $sku, 'note' => $note,
+                'no_datasheet' => str_contains($note, 'Belum ada datasheet'),
+            ];
+        }
+        return $groups;
+    }
+
     public static function integrations(): array
     {
         return [
